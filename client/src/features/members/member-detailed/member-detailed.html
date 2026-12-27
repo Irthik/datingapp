@@ -1,9 +1,9 @@
 @if(memberService.member(); as member){
 <div class="flex gap-6">
-    <div class="card bg-base-100 flex flex-col h-[95vh] w-1/4">
+    <div class="card bg-base-100 flex flex-col h-[85vh] w-1/4">
         <img src="{{member.imageUrl || '/user.png'}}" alt="image of member"
-            class="rounded-full mx-10 mt-3 object-cover">
-        <div class="card-body">
+            class="rounded-full w-64 h-64 mx-auto mt-3 object-cover shrink-0">
+        <div class="card-body flex-1 min-h-0 overflow-hidden gap-2">
             <div class="flex flex-col items-center">
                 <div class="flex text-2xl text-primary">
                     {{member.displayName}}, {{member.dateOfBirth | age}}
@@ -24,13 +24,13 @@
 
             </ul>
         </div>
-        <div class="card-actions justify-between gap-2 px-2 mb-3">
+        <div class="card-actions justify-between gap-2 px-2 mb-3 shrink-0">
             <button class="btn btn-info flex-1">Go back</button>
             <button class="btn btn-primary flex-1">Like user</button>
         </div>
     </div>
 
-    <div class="card bg-base-100 w-3/4 p-6">
+    <div class="card bg-base-100 w-3/4 p-6 flex flex-col h-[85vh]">
         <div class="flex justify-between items-center">
             <h3 class="card-title text-3xl text-primary">{{title()}}</h3>
             @if (isCurrentUser()) {
@@ -43,7 +43,7 @@
         </div>
         
         <div class="divider"></div>
-        <div>
+        <div class="h-full">
             <router-outlet/>
         </div>
     </div>
